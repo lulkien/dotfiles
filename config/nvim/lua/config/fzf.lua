@@ -15,6 +15,7 @@ local fzf = require("fzf-lua")
 fzf.setup({
 	{ "default-title" },
 	number = false,
+    fzf_bin = "sk",
 
 	winopts = {
 		border = function(_, m)
