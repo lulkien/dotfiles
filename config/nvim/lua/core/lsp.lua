@@ -137,12 +137,14 @@ local function lsp_attached_callback(args)
 				})
 
 				vim.api.nvim_create_autocmd("LspDetach", {
-					group = vim.api.nvim_create_augroup("lsp-detach", { clear = true }),
-					callback = function(args2)
+					group = highlight_augroup,
+					buffer = args.buf,
+					once = true,
+					callback = function()
 						vim.lsp.buf.clear_references()
 						vim.api.nvim_clear_autocmds({
-							group = "lsp-highlight",
-							buffer = args2.buf,
+							group = highlight_augroup,
+							buffer = args.buf,
 						})
 					end,
 				})
@@ -207,7 +209,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Setup virtual line diagnostic
 local diagnostic_opts = {
-	signs = { text = signs },
 	virtual_lines = false,
 	virtual_text = true,
 	underline = true, -- Always on

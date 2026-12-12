@@ -49,7 +49,7 @@ require("lualine").setup({
 		component_separators = { left = "", right = "" },
 		disabled_filetypes = { "alpha", "neo-tree", "NvimTree", "qf" },
 		always_divide_middle = true,
-		theme = "catppuccin-mocha",
+		theme = "auto",
 	},
 	sections = {
 		lualine_a = { mode },

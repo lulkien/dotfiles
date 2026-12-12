@@ -10,7 +10,6 @@ vim.pack.add({
 	-- Functional
 	"https://github.com/mrded/nvim-lsp-notify",
 	"https://github.com/windwp/nvim-autopairs",
-	"https://github.com/ojroques/nvim-osc52",
 	"https://github.com/ibhagwan/fzf-lua",
 	{
 		src = "https://github.com/nvim-treesitter/nvim-treesitter",
@@ -43,7 +42,6 @@ vim.pack.add({
 
 	-- For development
 	"https://github.com/kdheepak/lazygit.nvim",
-	"https://github.com/numToStr/Comment.nvim",
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/stevearc/conform.nvim",
 
@@ -80,7 +78,6 @@ require("config.bufferline")
 require("config.lualine")
 require("config.nvim-tree")
 
-require("config.comment")
 require("config.mason")
 require("config.conform")
 

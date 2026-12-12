@@ -67,3 +67,7 @@ map("n", "<leader>pu", "<cmd>lua vim.pack.update()<CR>", { noremap = true, desc 
 
 -- Disable hover keybind for visual mode
 map("v", "K", "<Nop>")
+
+-- Comment (native gc/gcc)
+map("n", "<leader>/", "gcc", { remap = true, desc = "Comment: Toggle" })
+map("x", "<leader>/", "gc", { remap = true, desc = "Comment: Toggle" })

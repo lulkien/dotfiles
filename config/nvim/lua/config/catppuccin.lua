@@ -1,5 +1,4 @@
 local opts = {
-    flavour = "mocha",                  -- latte, frappe, macchiato, mocha
     background = {
         light = "latte",
         dark = "mocha",
@@ -34,9 +33,8 @@ local opts = {
     custom_highlights = {},
     default_integrations = true,
     integrations = {
-        cmp = true,
         gitsigns = true,
-        nvimtree = true,
+        blink_cmp = true,
         notify = true,
         treesitter = true,
         alpha = true,
@@ -74,6 +72,15 @@ require("catppuccin").setup(opts)
 
 -- OnVimEnter
 vim.api.nvim_create_autocmd('VimEnter', {
+    callback = function()
+        vim.cmd.colorscheme("catppuccin")
+    end,
+})
+
+-- Follow the terminal: nvim updates 'background' from the terminal (OSC 11 /
+-- mode 2031), re-apply so the flavour switches (dark -> mocha, light -> latte).
+vim.api.nvim_create_autocmd("OptionSet", {
+    pattern = "background",
     callback = function()
         vim.cmd.colorscheme("catppuccin")
     end,
