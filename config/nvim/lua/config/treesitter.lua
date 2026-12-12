@@ -1,10 +1,6 @@
 local ts = require("nvim-treesitter")
 local ts_config = require("nvim-treesitter.config")
 
-ts_config.setup({
-	auto_install = true,
-})
-
 -- Install parser
 local ensureInstalled = { "lua", "rust", "cpp", "c", "bash", "fish", "html", "css", "javascript" }
 
@@ -21,9 +17,12 @@ ts.install(parsersToInstall)
 vim.api.nvim_create_autocmd("FileType", {
 	callback = function()
 		-- Enable treesitter highlighting and disable regex syntax
-		pcall(vim.treesitter.start)
-		-- Enable treesitter-based indentation
-		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		local started = pcall(vim.treesitter.start)
+		-- Enable treesitter-based indentation only where an indents query exists
+		local lang = vim.treesitter.language.get_lang(vim.bo.filetype)
+		if started and lang and vim.treesitter.query.get(lang, "indents") then
+			vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		end
 	end,
 })
 

@@ -3,11 +3,11 @@ require("common.utils")
 -- Enable configured language servers
 local configured_servers = {
 	servers = {
-		"bash-language-server",
+		"bashls",
 		"clangd",
-		"css-lsp",
+		"cssls",
 		"emmylua_ls",
-		"html-lsp",
+		"html",
 		-- "json-lsp",
         "pyrefly",
 		"tombi",
@@ -212,7 +212,7 @@ local diagnostic_opts = {
 	virtual_lines = false,
 	virtual_text = true,
 	underline = true, -- Always on
-	update_in_insert = true,
+	update_in_insert = false,
 	float = {
 		focusable = false,
 		style = "minimal",
