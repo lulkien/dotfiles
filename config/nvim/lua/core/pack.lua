@@ -29,10 +29,7 @@ vim.pack.add({
 	-- UI
 	"https://github.com/nvim-tree/nvim-web-devicons",
 	"https://github.com/nvim-mini/mini.icons",
-	{
-		src = "https://github.com/catppuccin/nvim",
-		name = "catppuccin",
-	},
+	"https://github.com/EdenEast/nightfox.nvim",
 	"https://github.com/goolord/alpha-nvim",
 	"https://github.com/lukas-reineke/indent-blankline.nvim",
 	"https://github.com/moll/vim-bbye",
@@ -71,7 +68,7 @@ require("config.notify")
 require("config.treesitter")
 require("config.blink")
 
-require("config.catppuccin")
+require("config.colorscheme")
 require("config.alpha")
 require("config.indent-blankline")
 require("config.bufferline")
