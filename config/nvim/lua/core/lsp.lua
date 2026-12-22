@@ -174,6 +174,13 @@ local function lsp_attached_callback(args)
 		end
 	end
 
+	-- Restart every client attached to the current buffer
+	vim.keymap.set("n", "<leader>lx", "<cmd>lsp restart<cr>", {
+		buffer = args.buf,
+		desc = "LSP: Restart",
+		silent = true,
+	})
+
 	-- Force enable lsp diagnostics
 	-- I have no idea why i can't check with client supported method
 	if fzf then
