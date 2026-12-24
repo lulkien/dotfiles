@@ -14,7 +14,7 @@ nvimtree.setup({
         update_root = false
     },
     view = {
-        width = "15%",
+        width = "25%",
         preserve_window_proportions = true
     },
     git = {
